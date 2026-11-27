@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Graph Studio | Quadratic Plotter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body class="app-body">
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">ƒ</div><div><strong>Graph<span>Studio</span></strong><small>Quadratic Lab</small></div></div>
+    <nav class="side-nav">
+      <a href="dashboard.html">⌂ <span>Dashboard</span></a>
+      <a class="active" href="graph.html">⌁ <span>Graph Studio</span></a>
+      <a href="history.html">◷ <span>My History</span></a>
+    </nav>
+    <div class="sidebar-bottom">
+      <button class="ghost-btn" onclick="toggleTheme()">◐ <span>Toggle theme</span></button>
+      <button class="ghost-btn" onclick="logoutUser()">↪ <span>Log out</span></button>
+    </div>
+  </aside>
+
+  <main class="workspace">
+    <header class="topbar">
+      <div><p class="eyebrow">QUADRATIC ANALYSIS</p><h1>Graph Studio</h1></div>
+      <div class="top-actions"><span id="saveState" class="status-pill">Ready</span><a class="avatar" href="dashboard.html" id="userInitial">U</a></div>
+    </header>
+
+    <section class="studio-grid">
+      <div class="control-column">
+        <section class="panel equation-panel">
+          <div class="panel-heading"><div><p class="eyebrow">BUILD A FUNCTION</p><h2>Enter coefficients</h2></div><span class="formula-badge">y = ax² + bx + c</span></div>
+          <div class="coefficient-grid">
+            <label><span>a</span><input id="a" type="number" value="1" step="any" inputmode="decimal"></label>
+            <label><span>b</span><input id="b" type="number" value="0" step="any" inputmode="decimal"></label>
+            <label><span>c</span><input id="c" type="number" value="0" step="any" inputmode="decimal"></label>
+          </div>
+          <div class="button-row">
+            <button class="primary-btn" onclick="plotGraph()">Plot graph <span>→</span></button>
+            <button class="secondary-btn" onclick="saveCurrentGraph()">Save work</button>
+            <button class="icon-btn" title="Reset" onclick="resetGraph()">↺</button>
+          </div>
+          <p id="message" class="message"></p>
+        </section>
+
+        <section class="panel insight-panel">
+          <div class="panel-heading"><div><p class="eyebrow">MATHEMATICAL PROFILE</p><h2 id="equation">y = x²</h2></div></div>
+          <div class="metric-grid">
+            <article class="metric"><span>Discriminant</span><strong id="discriminant">—</strong><small id="rootMeaning">—</small></article>
+            <article class="metric"><span>Roots</span><strong id="roots">—</strong><small id="complexRoots">—</small></article>
+            <article class="metric"><span>Vertex</span><strong id="vertex">—</strong><small id="extremum">—</small></article>
+            <article class="metric"><span>Y-intercept</span><strong id="yIntercept">—</strong><small>Point (0, c)</small></article>
+            <article class="metric"><span>Axis of symmetry</span><strong id="axis">—</strong><small>Vertical line through vertex</small></article>
+            <article class="metric"><span>Direction</span><strong id="opens">—</strong><small id="concavity">—</small></article><article class="metric"><span>Focus</span><strong id="focus">—</strong><small id="directrix">—</small></article>
+          </div>
+        </section>
+      </div>
+
+      <div class="visual-column">
+        <section class="panel graph-panel">
+          <div class="panel-heading compact"><div><p class="eyebrow">LIVE VISUALIZATION</p><h2>Parabola</h2></div><span id="graphHint">Change a, b or c and plot again</span></div>
+          <div id="graph"></div>
+          <div class="legend"><span><i class="dot curve"></i> Curve</span><span><i class="dot vertex-dot"></i> Vertex</span><span><i class="dot root-dot"></i> Real roots</span><span><i class="dot intercept-dot"></i> Y-intercept</span></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="analysis-grid">
+      <article class="panel"><div class="panel-heading compact"><div><p class="eyebrow">BEHAVIOUR</p><h2>Domain & range</h2></div></div><div class="detail-list"><div><span>Domain</span><strong id="domain">—</strong></div><div><span>Range</span><strong id="range">—</strong></div><div><span>Increasing</span><strong id="increasing">—</strong></div><div><span>Decreasing</span><strong id="decreasing">—</strong></div></div></article>
+      <article class="panel"><div class="panel-heading compact"><div><p class="eyebrow">FORMS</p><h2>Equivalent equations</h2></div></div><div class="formula-list"><div><span>Standard</span><code id="standardForm">—</code></div><div><span>Vertex</span><code id="vertexForm">—</code></div><div><span>Factored</span><code id="factoredForm">No real factorisation</code></div></div></article>
+      <article class="panel"><div class="panel-heading compact"><div><p class="eyebrow">SOLVER</p><h2>Step-by-step</h2></div><button class="small-btn" onclick="solveEquation()">Show solution</button></div><div id="solution" class="solution"><p>Plot an equation, then open the worked solution here.</p></div></article>
+    </section>
+
+    <footer class="app-footer"><span>GraphStudio</span><span>Quadratic Polynomial Analysis System</span></footer>
+  </main>
+</div>
+<script src="api.js"></script><script src="graph.js"></script>
+</body>
+</html>
