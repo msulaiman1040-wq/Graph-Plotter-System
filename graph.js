@@ -1,4 +1,5 @@
 let currentResult = null;
+const equationEl = document.getElementById("equation");
 let loadedGraphId = new URLSearchParams(location.search).get("id");
 
 function readCoefficients(){return {a:parseFloat(a.value),b:parseFloat(b.value),c:parseFloat(c.value)}}
